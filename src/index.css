@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 45 30% 97%;
+    --foreground: 160 25% 15%;
+
+    --card: 45 40% 99%;
+    --card-foreground: 160 25% 15%;
+
+    --popover: 45 40% 99%;
+    --popover-foreground: 160 25% 15%;
+
+    --primary: 158 35% 32%;
+    --primary-foreground: 45 30% 97%;
+
+    --secondary: 45 35% 92%;
+    --secondary-foreground: 160 25% 20%;
+
+    --muted: 45 20% 90%;
+    --muted-foreground: 160 15% 45%;
+
+    --accent: 16 65% 55%;
+    --accent-foreground: 45 30% 97%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 45 25% 88%;
+    --input: 45 25% 88%;
+    --ring: 158 35% 32%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom tokens */
+    --karma-gold: 43 90% 55%;
+    --karma-gold-glow: 43 100% 70%;
+    --success: 158 50% 45%;
+    --success-foreground: 45 30% 97%;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(158 35% 32%), hsl(158 45% 25%));
+    --gradient-karma: linear-gradient(135deg, hsl(43 90% 55%), hsl(35 95% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(16 65% 55%), hsl(10 70% 50%));
+    --gradient-card: linear-gradient(180deg, hsl(45 40% 99%), hsl(45 35% 96%));
+    
+    --shadow-soft: 0 4px 20px -4px hsl(160 25% 15% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(160 25% 15% / 0.12);
+    --shadow-glow: 0 0 40px -10px hsl(158 35% 32% / 0.3);
+    --shadow-karma: 0 4px 20px -4px hsl(43 90% 55% / 0.4);
+  }
+
+  .dark {
+    --background: 160 25% 8%;
+    --foreground: 45 30% 95%;
+
+    --card: 160 20% 12%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 160 20% 12%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 158 45% 50%;
+    --primary-foreground: 160 25% 8%;
+
+    --secondary: 160 15% 18%;
+    --secondary-foreground: 45 30% 90%;
+
+    --muted: 160 15% 20%;
+    --muted-foreground: 45 20% 60%;
+
+    --accent: 16 65% 60%;
+    --accent-foreground: 160 25% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 160 15% 20%;
+    --input: 160 15% 20%;
+    --ring: 158 45% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-karma {
+    background: var(--gradient-karma);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-karma {
+    box-shadow: var(--shadow-karma);
+  }
+
+  .text-gradient-karma {
+    background: var(--gradient-karma);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px -10px hsl(43 90% 55% / 0.5); }
+  to { box-shadow: 0 0 30px -5px hsl(43 90% 55% / 0.7); }
+}
